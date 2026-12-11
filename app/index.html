@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI connection inventory</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>AI connection inventory</h1>
+    <p class="sub">Write down, in one place, which Supabase each AI tool (MCP) can reach and how far. Everything you enter stays in this browser only. <b>Never paste the token itself.</b></p>
+  </header>
+
+  <form id="form" class="card">
+    <h2>Add a connection</h2>
+    <div class="grid">
+      <label>Name (whose connection, for what)<input id="name" required maxlength="80" placeholder="e.g. Sato's Claude Code (client A)"></label>
+      <label>How it signs in
+        <select id="auth">
+          <option value="oauth">Login (OAuth): one organization approved</option>
+          <option value="scoped">Scoped access token</option>
+          <option value="legacy">Legacy token (full access)</option>
+        </select>
+      </label>
+      <label>Organization name<input id="org" maxlength="80" placeholder="e.g. Client A's organization"></label>
+      <label id="projWrap">Projects chosen for the token (project refs, comma separated)<input id="projects" maxlength="400" placeholder="abcdefghijklmnopqrst"></label>
+      <label class="wide">MCP URL (as shown in the dashboard under Connect → MCP)<textarea id="url" maxlength="1000" placeholder="https://mcp.supabase.com/mcp?project_ref=...&read_only=true&features=database,docs"></textarea></label>
+      <label>Token expires on<input id="expires" type="date"></label>
+      <label>Last reviewed on<input id="reviewed" type="date"></label>
+    </div>
+    <div class="row" style="margin-top:12px"><button type="submit">Add</button><button type="button" id="sample" class="ghost">Add samples</button><p id="formMsg" class="msg"></p></div>
+  </form>
+
+  <section class="card">
+    <h2>Current connections</h2>
+    <table>
+      <thead><tr><th>Name</th><th>Reach</th><th>Writes</th><th>Confirmation</th><th>Expiry / review</th><th>Verdict</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p id="empty" class="muted">No connections yet. Add one with the form above.</p>
+    <div class="row" style="margin-top:10px"><button id="export" class="ghost small">Export JSON</button><label class="muted" style="display:flex;gap:6px;align-items:center">Import JSON<input id="import" type="file" accept="application/json"></label><p id="ioMsg" class="msg"></p></div>
+  </section>
+
+  <section id="detail" class="card" hidden>
+    <h2 id="dName"></h2>
+    <ul id="dFindings" class="findings"></ul>
+    <p style="margin:14px 0 0"><b>A narrower connection (example)</b></p>
+    <pre id="dCmd" class="cmd"></pre>
+    <p class="muted">read_only=true and features=database,docs were not tested with my own login (this is what the docs say). While the login itself is approved per organization, project_ref only narrows the tools: the key still reaches every project in that organization.</p>
+    <div class="row"><button id="del" class="ghost small">Delete this connection</button></div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

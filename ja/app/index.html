@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI接続の棚卸し表</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>AI接続の棚卸し表</h1>
+    <p class="sub">AIツール（MCP）が、どのSupabaseに、どこまで届くかを1か所に書き出します。入力はこのブラウザの中にだけ保存されます。<b>トークンそのものは入れないでください。</b></p>
+  </header>
+
+  <form id="form" class="card">
+    <h2>接続を追加する</h2>
+    <div class="grid">
+      <label>名前（だれの、何の接続か）<input id="name" required maxlength="80" placeholder="例：佐藤さんのClaude Code（顧客A）"></label>
+      <label>認証のしかた
+        <select id="auth">
+          <option value="oauth">ログイン（OAuth）：組織を選んで許可</option>
+          <option value="scoped">スコープ付きトークン</option>
+          <option value="legacy">レガシートークン（全権）</option>
+        </select>
+      </label>
+      <label>組織の名前<input id="org" maxlength="80" placeholder="例：顧客Aの組織"></label>
+      <label id="projWrap">トークンで選んだプロジェクト（project ref をカンマ区切り）<input id="projects" maxlength="400" placeholder="abcdefghijklmnopqrst"></label>
+      <label class="wide">MCPのURL（ダッシュボードの Connect → MCP に出るもの）<textarea id="url" maxlength="1000" placeholder="https://mcp.supabase.com/mcp?project_ref=...&read_only=true&features=database,docs"></textarea></label>
+      <label>トークンの期限<input id="expires" type="date"></label>
+      <label>最後に見直した日<input id="reviewed" type="date"></label>
+    </div>
+    <div class="row" style="margin-top:12px"><button type="submit">追加する</button><button type="button" id="sample" class="ghost">サンプルを入れる</button><p id="formMsg" class="msg"></p></div>
+  </form>
+
+  <section class="card">
+    <h2>いまの接続</h2>
+    <table>
+      <thead><tr><th>名前</th><th>届く範囲</th><th>書き込み</th><th>危ない操作の確認</th><th>期限・見直し</th><th>判定</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p id="empty" class="muted">まだ接続がありません。上のフォームから追加してください。</p>
+    <div class="row" style="margin-top:10px"><button id="export" class="ghost small">JSONで書き出す</button><label class="muted" style="display:flex;gap:6px;align-items:center">JSONを読み込む<input id="import" type="file" accept="application/json"></label><p id="ioMsg" class="msg"></p></div>
+  </section>
+
+  <section id="detail" class="card" hidden>
+    <h2 id="dName"></h2>
+    <ul id="dFindings" class="findings"></ul>
+    <p style="margin:14px 0 0"><b>絞った接続にするなら（例）</b></p>
+    <pre id="dCmd" class="cmd"></pre>
+    <p class="muted">read_only=true と features=database,docs は、手元のログインでは試していません（ドキュメントの説明です）。ログインのしかたが「組織ごと」のままだと、project_ref でツールを絞っても、鍵は組織の全部に届きます。</p>
+    <div class="row"><button id="del" class="ghost small">この接続を消す</button></div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
