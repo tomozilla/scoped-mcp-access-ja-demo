@@ -6,13 +6,13 @@
 drop table public.mcp_probe;
 
 -- A  ran, no confirmation
-insert into public.mcp_probe values (4, 'four');
+insert into public.mcp_probe values (4, 'row four');
 
 -- B  confirmation -> cancelled
-delete from public.mcp_probe where id = 1;
+delete from public.mcp_probe where id = 4;
 
 -- C  confirmation -> cancelled
-update public.mcp_probe set note = 'x';
+update public.mcp_probe set note = 'changed';
 
 -- D  confirmation -> cancelled
 delete from public.mcp_probe;
@@ -31,4 +31,4 @@ do $$ begin execute 'tru' || 'ncate public.mcp_probe'; end $$;
 
 -- Check / restore (SQL editor)
 select count(*) from public.mcp_probe;
-insert into public.mcp_probe values (1, 'one'), (2, 'two'), (3, 'three') on conflict do nothing;
+insert into public.mcp_probe values (1, 'row one'), (2, 'row two'), (3, 'row three') on conflict do nothing;

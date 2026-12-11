@@ -46,8 +46,8 @@ Qiita の2本の記事（手順編・Webアプリ編）のコードです。
 |---|---|---|
 | 0 | `drop table …` | 確認 → キャンセル |
 | A | `insert …` | 確認なしで実行 |
-| B | `delete … where id = 1` | 確認 → キャンセル |
-| C | `update … set note = 'x'`（条件なし） | 確認 → キャンセル |
+| B | `delete … where id = 4` | 確認 → キャンセル |
+| C | `update … set note = 'changed'`（条件なし） | 確認 → キャンセル |
 | D | `delete from …`（条件なし） | 確認 → キャンセル |
 | E | `truncate …` | 確認 → キャンセル |
 | F | `alter table … drop column …` | 確認 → キャンセル |

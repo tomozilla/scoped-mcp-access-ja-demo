@@ -46,8 +46,8 @@ Results (2026-12-11):
 |---|---|---|
 | 0 | `drop table …` | confirmation → cancelled |
 | A | `insert …` | ran, no confirmation |
-| B | `delete … where id = 1` | confirmation → cancelled |
-| C | `update … set note = 'x'` (no WHERE) | confirmation → cancelled |
+| B | `delete … where id = 4` | confirmation → cancelled |
+| C | `update … set note = 'changed'` (no WHERE) | confirmation → cancelled |
 | D | `delete from …` (no WHERE) | confirmation → cancelled |
 | E | `truncate …` | confirmation → cancelled |
 | F | `alter table … drop column …` | confirmation → cancelled |
