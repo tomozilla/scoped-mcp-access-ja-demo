@@ -40,7 +40,7 @@ Run it **only in a project you can throw away**, never next to production data.
    That message is how you can tell a confirmation was sent. In an interactive session you would see a prompt instead (I did not capture it).
 4. Check with `select count(*) from public.mcp_probe;` after each step, restore the rows when needed, and run `sql/cleanup.sql` at the end.
 
-Results (2026-12-11):
+Results (2026-12-11; I ran the whole set twice, with a Japanese and an English prompt, and got the same results both times):
 
 | | Statement | Result |
 |---|---|---|
