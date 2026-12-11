@@ -129,6 +129,8 @@ function showDetail() {
   $('dName').textContent = c.name;
   $('dFindings').innerHTML = a.findings.map(([lv, t]) => `<li>${pill([lv, LABEL[lv]])}<span>${esc(t)}</span></li>`).join('');
   $('dCmd').textContent = command(c, a.u);
+  // Token rows get one extra line: the token decides the reach, not a login
+  $('dTokenNote').hidden = c.auth === 'oauth';
 }
 
 $('rows').addEventListener('click', (ev) => {

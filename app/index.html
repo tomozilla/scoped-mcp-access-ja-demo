@@ -49,6 +49,7 @@
     <p style="margin:14px 0 0"><b>A narrower connection (example)</b></p>
     <pre id="dCmd" class="cmd"></pre>
     <p class="muted">read_only=true and features=database,docs were not tested with my own login (this is what the docs say). While the login itself is approved per organization, project_ref only narrows the tools: the key still reaches every project in that organization.</p>
+    <p id="dTokenNote" class="muted" hidden>This row signs in with a token, so the token decides the reach, not a login: a legacy token reaches every organization you belong to whatever the URL says, and a scoped token reaches only the projects chosen for it (per the docs; I did not test it).</p>
     <div class="row"><button id="del" class="ghost small">Delete this connection</button></div>
   </section>
 </main>

@@ -4,7 +4,7 @@ English | [日本語](README.ja.md)
 
 A small learning demo about **how far an AI tool connected to Supabase through MCP can reach, and how to narrow it yourself**:
 
-- **Reach check**: with the default login (OAuth) connection, the AI reached **every project in the approved organization** (3 projects in my run, including a production project). `project_ref` in the URL narrows the tools, not the key.
+- **Reach check**: with the default login (OAuth) connection, the AI reached **every project in the approved organization** (3 projects in my run, including a real project I actually use). `project_ref` in the URL narrows the tools, not the key.
 - **Confirmation test** (`sql/`): a 3-row throwaway table and 8 statements sent one at a time through the MCP tool `execute_sql`. Risky statements (DELETE, UPDATE without WHERE, TRUNCATE, DROP, a hidden DROP after `select 1;`) asked for confirmation. **A TRUNCATE assembled from strings inside a `DO` block ran with no confirmation and emptied the table.**
 - An **AI connection inventory** web page (`app/`, Japanese UI in `ja/app/`): one row per AI connection; it judges reach, writes, confirmation and expiry from the sign-in type and the MCP URL, and prints a narrower `claude mcp add` command. Static page, nothing is sent anywhere.
 
@@ -93,13 +93,13 @@ Verified on 2026-12-11 in Chrome (desktop) from a clean copy: add / sample / rel
 
 - The app: **$0** (static page, no network calls).
 - The Supabase MCP server: I found **no separate price** on the pricing page (2026-12-11). Your AI tool's own plan is separate.
-- The test project: Pro plan **from $25/month**, Micro compute **about $0.01344/hour** ([pricing](https://supabase.com/pricing), 2026-12-11). I deleted it after a few hours: a few cents by calculation, not checked on an invoice.
+- The test project: Pro plan **from $25/month**, Micro compute **about $0.01344/hour** (monthly price: [pricing](https://supabase.com/pricing); hourly rate: [compute docs](https://supabase.com/docs/guides/platform/compute-and-disk); 2026-12-11). I deleted it after a few hours: a few cents by calculation, not checked on an invoice.
 - Asking an AI to create a project or a branch **costs money**; per the docs, those tools ask for confirmation and show the cost (not tested).
 
 ## Security notes
 
-- **Do not connect MCP to production.** That is also the docs' first recommendation. In my run the default login connection reached a production project in the same organization; I ran no tools against it.
-- Confirmations can be bypassed by SQL that is built at run time (statement H). Use a key that cannot write, not only a confirmation.
+- **Keep MCP away from production unless the task needs it.** The docs' first recommendation is "Protect production data: connect to a production project only when the task requires production evidence". In my run the default login connection reached a real project I actually use in the same organization; I ran no tools against it.
+- In my test, SQL built at run time (statement H) ran without a confirmation. Use a key that cannot write, not only a confirmation.
 - Where the approvals are listed: **Organization settings → OAuth Apps → Authorized apps** (revoke from the ⋮ menu).
 - Legacy (full access) tokens reach every organization you belong to. Prefer scoped tokens with an expiry.
 
@@ -108,7 +108,7 @@ Verified on 2026-12-11 in Chrome (desktop) from a clean copy: add / sample / rel
 - Whether `read_only=true` blocks writes (`set role supabase_read_only_user` was denied in the SQL editor and from the CLI, and I did not create a second MCP login).
 - Whether a scoped personal access token limits an MCP session (I opened the token form but did not generate a token).
 - What the interactive confirmation prompt looks like.
-- Scoped OAuth access for OAuth apps (public alpha, enabled per app through support).
+- Scoped OAuth access for OAuth apps (public alpha, turned on by the app's developer in the app settings).
 - Other MCP clients, and Free-plan-only organizations.
 
 ## Cleanup

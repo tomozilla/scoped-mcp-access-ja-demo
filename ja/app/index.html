@@ -49,6 +49,7 @@
     <p style="margin:14px 0 0"><b>絞った接続にするなら（例）</b></p>
     <pre id="dCmd" class="cmd"></pre>
     <p class="muted">read_only=true と features=database,docs は、手元のログインでは試していません（ドキュメントの説明です）。ログインのしかたが「組織ごと」のままだと、project_ref でツールを絞っても、鍵は組織の全部に届きます。</p>
+    <p id="dTokenNote" class="muted" hidden>この行はトークンでつないでいるので、届く範囲を決めるのはログインではなくトークンです。レガシートークンは URL に何を書いても、あなたが入っている全組織に届きます。範囲を選んだトークンは、選んだプロジェクトだけです（ドキュメントの説明で、私は試していません）。</p>
     <div class="row"><button id="del" class="ghost small">この接続を消す</button></div>
   </section>
 </main>

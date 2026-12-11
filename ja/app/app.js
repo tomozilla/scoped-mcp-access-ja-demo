@@ -129,6 +129,8 @@ function showDetail() {
   $('dName').textContent = c.name;
   $('dFindings').innerHTML = a.findings.map(([lv, t]) => `<li>${pill([lv, LABEL[lv]])}<span>${esc(t)}</span></li>`).join('');
   $('dCmd').textContent = command(c, a.u);
+  // トークンの行には1行足す：届く範囲を決めるのはログインではなくトークン
+  $('dTokenNote').hidden = c.auth === 'oauth';
 }
 
 $('rows').addEventListener('click', (ev) => {
